@@ -1,0 +1,106 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8" /> 
+  <title>DOM Manipulation Demo</title> 
+  <style>     
+  body {       
+    font-family: Arial, sans-serif;       
+    margin: 20px;       
+    background-color: #f5f5f5; 
+    }     
+    h1, h2 {       
+        color: blue;    
+     }     
+     button {       
+        margin: 5px;       
+        padding: 8px 12px;       
+        cursor: pointer;       
+        background-color: blue;       
+        color: white;       
+        border: none;       
+        border-radius: 4px;     
+    }     button:hover {       
+        background-color: #005c99; 
+    } 
+    .box { 
+      padding: 10px;      
+       margin: 10px 0;       
+       background-color: white;       
+       border: 1px solid #ccc; 
+    } 
+    
+  </style> 
+</head> 
+<body> 
+ 
+  <h1 id="mainHeading">Welcome!</h1> 
+  <button onclick="changeText()">Change Heading</button>  
+  <div class="box"> 
+    <h2>Change Style</h2> 
+    <p id="para">This is a paragraph to style.</p> 
+    <button onclick="highlight()">Highlight</button> 
+  </div> 
+ 
+  <div class="box"> 
+    <h2>Show/Hide Example</h2> 
+    <p id="message">This message can be hidden or shown.</p> 
+    <button onclick="toggle()">Show/Hide</button> 
+  </div> 
+ 
+  <div class="box"> 
+    <h2>Add List Items</h2> 
+    <ul id="booksList"></ul> 
+    <button onclick="addBook()">Add Books</button> 
+    <button onclick="clearList()">Clear All</button> 
+  </div> 
+  <script>
+   function changeText() {       
+    const heading = document.getElementById("mainHeading");      
+     heading.innerText = "Books Collection!"; 
+    } 
+    // 🔹 Change the style of a paragraph     
+    function highlight() {      
+        const para = document.getElementById("para");       
+        para.style.color = "white";      
+         para.style.backgroundColor = "lightblue";      
+          para.style.padding = "10px"; 
+    } 
+    // 🔹 Toggle visibility of a message    
+     function toggle() {       
+        const msg = document.getElementById("message");       
+        if (msg.style.display === "none") {         
+            msg.style.display = "block"; 
+        } else {         
+        msg.style.display = "none"; 
+      } 
+    } 
+    // 🔹 A  dd a new list item ("Mango") to the books list    
+     function addBook() {     
+         const list = document.getElementById("booksList");      
+         const newItem = document.createElement("li");       
+         newItem.innerText = "Peace";       
+         list.appendChild(newItem); 
+    } 
+    // 🔹 Clear all list items from the books list     
+    function clearList() {       
+        const list = document.getElementById("booksList");       
+        list.innerHTML = ""; 
+        // Clear the entire list content 
+    } 
+// 🔹 Remove a specific item from the page    
+ function removeItem() {      
+     const item = document.getElementById("removeMe");       
+     if (item) {         
+        item.remove(); 
+      } 
+    } 
+  </script> 
+ 
+</body> 
+</html> 
+ 
+ 
+
+
+ 
